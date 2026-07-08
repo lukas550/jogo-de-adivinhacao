@@ -30,16 +30,47 @@ def escolher_dificuldade():
         escolha = input('Escolha o número da dificuldade: ').strip()
         if escolha == '1':
             print('Escolhido: Fácil!')
-            return dificuldades['Fácil']
+            return 'Fácil', dificuldades['Fácil']
         elif escolha == '2':
             print('Escolhido: Médio!')
-            return dificuldades['Médio']
+            return 'Médio', dificuldades['Médio']
         elif escolha == '3':
             print('Escolhido: Difícil!')
-            return dificuldades['Difícil']
+            return 'Difícil', dificuldades['Difícil']
         else:
             print('\nEscolha algo válido!\n')
 
+def jogar(limite, tentativas, nivel):
+    nu_secreto = random.randint(1, limite)
+    print(f'Bem vindo ao jogo de adivinhação! Você escolheu a dificuldade {nivel}, então terá {tentativas} tentativas e')
+    print(f'precisa encontrar um número de 1 até {limite}, boa sorte!')
+    lin('*')
+    while tentativas != 0:
+        try:
+            print(f'\nTentativas: {tentativas}\n')
+            nu_escolhido = int(input('= '))
+            print()
+            if nu_escolhido <= 0 or nu_escolhido > limite:
+                raise ValueError
+        except ValueError:
+            print('Digite um valor válido!')
+        else:
+            if nu_escolhido != nu_secreto:
+                tentativas -= 1
+                print('Você não acertou mas...')
+                print()
+                if nu_escolhido > nu_secreto:
+                    print('Seu número escolhido é maior que o número secreto!')
+                elif nu_escolhido < nu_secreto:
+                    print('Seu número escolhido é menor que o número secreto!')
+                else:
+                    print('Fusca capotado!')
+            else:
+                print('PARABÉNS!! VOCÊ ACERTOU!! :DD')
+                break
+    else:
+        print(f'Você perdeu! O número secreto era {nu_secreto}')
+    lin('*')
 
 # Principal
 menu()
@@ -52,10 +83,15 @@ while True:
     if escolha == 'menu':
         menu()
     elif escolha == '1':
-        nivel = escolher_dificuldade()
+        lin('-')
+        nivel_nome, nivel = escolher_dificuldade()
         limite = nivel['limite']
         tentativas = nivel['tentativas']
+        lin('-')
         print()
+        lin('-')
+        jogar(limite, tentativas, nivel_nome)
+        lin('-')
     elif escolha == '2':
         pass
     elif escolha == '3':
