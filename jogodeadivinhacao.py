@@ -5,8 +5,13 @@ ranking = {
 }
 funcionalidades = {
     '1': 'Jogar',
-    '2': 'Ver Ranking',
+    '2': 'Estatísticas',
     '3': 'Sair',
+}
+estatisticas = {
+    'partidas': 0,
+    'vitorias': 0,
+    'derrotas': 0
 }
 dificuldades = {
     'Fácil': {'tentativas': 10, 'limite': 50},
@@ -41,6 +46,7 @@ def escolher_dificuldade():
             print('\nEscolha algo válido!\n')
 
 def jogar(limite, tentativas, nivel):
+    estatisticas['partidas'] += 1
     nu_secreto = random.randint(1, limite)
     print(f'Bem vindo ao jogo de adivinhação! Você escolheu a dificuldade {nivel}, então terá {tentativas} tentativas e')
     print(f'precisa encontrar um número de 1 até {limite}, boa sorte!')
@@ -66,9 +72,11 @@ def jogar(limite, tentativas, nivel):
                 else:
                     print('Fusca capotado!')
             else:
+                estatisticas['vitorias'] += 1
                 print('PARABÉNS!! VOCÊ ACERTOU!! :DD')
                 break
     else:
+        estatisticas['derrotas'] += 1
         print(f'Você perdeu! O número secreto era {nu_secreto}')
     lin('*')
 
@@ -92,10 +100,18 @@ while True:
         lin('-')
         jogar(limite, tentativas, nivel_nome)
         lin('-')
+    
     elif escolha == '2':
-        pass
+
+        lin('*')
+        for estatistica, valor in estatisticas.values():
+            print(f'{estatistica}. {valor}')
+        lin('*')
+
     elif escolha == '3':
+
         print('\nEncerrando...\n')
         break
+
     else:
         print('\nOpção inválida!\n')
