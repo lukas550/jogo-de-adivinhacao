@@ -1,8 +1,5 @@
-print('\nJogo de Adivinhação\n') # Status: incompleto // TODO: n/
+print('\nJogo de Adivinhação\n') # Status: Completo
 import random
-ranking = {
-
-}
 funcionalidades = {
     '1': 'Jogar',
     '2': 'Estatísticas',
@@ -46,6 +43,7 @@ def escolher_dificuldade():
             print('\nEscolha algo válido!\n')
 
 def jogar(limite, tentativas, nivel):
+    tentativas_total = tentativas
     estatisticas['partidas'] += 1
     nu_secreto = random.randint(1, limite)
     print(f'Bem vindo ao jogo de adivinhação! Você escolheu a dificuldade {nivel}, então terá {tentativas} tentativas e')
@@ -74,6 +72,7 @@ def jogar(limite, tentativas, nivel):
             else:
                 estatisticas['vitorias'] += 1
                 print('PARABÉNS!! VOCÊ ACERTOU!! :DD')
+                print(f'Você acertou em {tentativas_total - tentativas} tentativas!')
                 break
     else:
         estatisticas['derrotas'] += 1
@@ -104,8 +103,12 @@ while True:
     elif escolha == '2':
 
         lin('*')
-        for estatistica, valor in estatisticas.values():
-            print(f'{estatistica}. {valor}')
+        for estatistica, valor in estatisticas.items():
+            print(f'{estatistica.capitalize()}: {valor}')
+        if estatisticas['partidas'] > 0:
+            print(f'Aproveitamento: {estatisticas["vitorias"] / estatisticas["partidas"] * 100:.1f}%')
+        else:
+            print('Aproveitamento: 0%')
         lin('*')
 
     elif escolha == '3':
